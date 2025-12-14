@@ -1,22 +1,54 @@
 {
-  "name": "gago",
+  "name": "wegong",
   "version": "1.0.0",
-  "main": "index.ts",
+  "private": true,
+  "main": "expo-router/entry",
+  "workspaces": [
+    "backend"
+  ],
   "scripts": {
     "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web"
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "backend:dev": "npm run dev -w backend",
+    "backend:deploy": "npm run deploy -w backend",
+    "web:deploy": "npx wrangler pages deploy web --project-name=wegong",
+    "prebuild": "expo prebuild --clean",
+    "rebuild:android": "npm run prebuild && expo run:android",
+    "rebuild:ios": "npm run prebuild && expo run:ios"
   },
   "dependencies": {
+    "babel-preset-expo": "^54.0.8",
     "expo": "~54.0.29",
+    "expo-build-properties": "~1.0.10",
+    "expo-constants": "~18.0.12",
+    "expo-dev-client": "~6.0.20",
+    "expo-gradle-ext-vars": "^0.1.3",
+    "expo-linking": "~8.0.10",
+    "expo-location": "~19.0.8",
+    "expo-notifications": "~0.32.15",
+    "expo-router": "~6.0.19",
+    "expo-secure-store": "~15.0.8",
+    "expo-splash-screen": "~31.0.12",
+    "expo-sqlite": "~16.0.10",
     "expo-status-bar": "~3.0.9",
+    "expo-task-manager": "~14.0.9",
+    "nativewind": "^2.0.11",
+    "postcss": "^8.4.31",
     "react": "19.1.0",
-    "react-native": "0.81.5"
+    "react-native": "0.81.5",
+    "react-native-background-fetch": "4.2.6",
+    "react-native-background-geolocation": "^4.19.3",
+    "react-native-gesture-handler": "^2.29.1",
+    "react-native-reanimated": "^3.19.4",
+    "react-native-safe-area-context": "^5.6.2",
+    "react-native-screens": "^4.18.0",
+    "react-native-webview": "^13.16.0",
+    "tailwindcss": "^3.3.2"
   },
   "devDependencies": {
     "@types/react": "~19.1.0",
     "typescript": "~5.9.2"
-  },
-  "private": true
+  }
 }
